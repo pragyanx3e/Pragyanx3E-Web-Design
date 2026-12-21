@@ -22,6 +22,7 @@ $A = get_template_directory_uri() . '/assets';
     <?php if (!empty($h['kicker'])): ?><span class="kicker"><?php echo esc_html($h['kicker']); ?></span><?php endif; ?>
     <h1><?php echo wp_kses_post($h['title']); ?></h1>
     <?php if (!empty($h['sub'])): ?><p><?php echo esc_html($h['sub']); ?></p><?php endif; ?>
+    <?php include locate_template('inc-page-guide.php'); ?>
     </div>
   </div>
 </section>

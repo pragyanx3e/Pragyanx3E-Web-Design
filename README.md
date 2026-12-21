@@ -32,7 +32,7 @@ V2 is a branch name; it does not automatically change the installed theme versio
 
 ### Visual system
 
-The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): white and pale blue surfaces, navy text, blue accents, orange/gold calls to action, compact cards, subtle gradients, and responsive grids. Desktop heroes place the original banner in the left half and the complete heading, description, and actions in the right half. On smaller screens they stack for readability. The artwork retains its original aspect ratio without cropping.
+The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): distinct pastel blue, peach/orange, and gold sections, navy text, compact tinted cards, and responsive grids. Desktop heroes place the original banner in the left half and the complete heading, description, actions, and information tabs in the right half. On smaller screens they stack for readability. The artwork retains its original aspect ratio without cropping.
 
 | Element | Design and behavior |
 | --- | --- |
@@ -47,6 +47,8 @@ The base design lives in [theme.css](theme.css), with the shared presentation re
 | Accessibility features | Focus outlines, navigation labels, expanded/selected states, reduced-motion handling |
 
 Sidebar expansion is stored in browser local storage under `pxSidenavExpanded`. The assistant displays predefined replies from JavaScript; it has no model API, free-text conversation service, or server-side chat history. Accessibility and visual behavior require browser checks in addition to the build.
+
+Each of the ten pages includes three compact information tabs from [inc-page-guide.php](inc-page-guide.php). Each tab contains three short guidance items relevant to that page. Tabs support mouse/touch selection, Left/Right arrows, Home, and End; only the selected panel is shown. This guidance supplements the original page content without replacing it or introducing unconfirmed fees, dates, or service availability.
 
 ### Pages and routes
 
@@ -95,6 +97,7 @@ WordPress provides routing, authentication, administration, content storage, and
 ├── header.php                     Document head, top navigation, desktop sidebar
 ├── footer.php                     Contact/social footer, demo link, assistant markup
 ├── inc-page-hero.php               Shared inner-page banner and heading
+├── inc-page-guide.php              Page-specific learning and next-step information tabs
 ├── page-*.php                     Ten purpose-built page templates
 ├── page.php                       Generic page content fallback
 ├── single.php                     Individual post/article/notice rendering
@@ -205,7 +208,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
 
 ### What the build validates
 
-1. Lints all root PHP templates using `php -l` (currently 18 files).
+1. Lints all root PHP templates using `php -l` (currently 19 files).
 2. Checks `assets/site.js` syntax using `node --check`.
 3. Renders ten page previews through PHP CLI, failing on process errors, recognized PHP diagnostics, or missing `<h1`/closing HTML markers.
 4. Compares the version in `style.css` with `PRAGYANX_VER`.
@@ -326,6 +329,7 @@ Restoring theme files alone does not restore homepage options, menus, created pa
 | Colors/layout | Base styles in `theme.css`; shared banner, navigation, tabs, and spacing refinements in `assets/premium.css` |
 | Logos, banners, icons | `assets/`; preserve filenames or update all references |
 | Assistant replies/interactions | `assets/site.js`; markup in `footer.php` |
+| Page-specific information tabs | Guidance data and markup in `inc-page-guide.php`; behavior in `assets/site.js` |
 | Theme and asset-cache version | `style.css` header and `PRAGYANX_VER` in `functions.php` |
 
 Google Fonts, Forms, Drive, Maps, and contact/social destinations are external dependencies. Configure their accounts and sharing separately. The theme has no bundled analytics service or API credentials. Keep credentials, tokens, backups, and database exports out of the repository.

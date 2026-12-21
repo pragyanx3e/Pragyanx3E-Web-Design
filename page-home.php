@@ -18,6 +18,7 @@ $A = get_template_directory_uri() . '/assets';
       <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="btn btn--primary">Join Free Demo</a>
       <a href="#programs" class="btn btn--ghost">Explore Programs</a>
     </div>
+    <?php include locate_template('inc-page-guide.php'); ?>
     </div>
   </div>
   <div class="hero__scroll"><span></span></div>

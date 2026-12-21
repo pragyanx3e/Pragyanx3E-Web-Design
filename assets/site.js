@@ -260,6 +260,34 @@
     });
   }
 
+  // ---------- Page-specific information tabs (scoped to each guide) ----------
+  document.querySelectorAll('[data-info-tabs]').forEach(function (group) {
+    var tabs = group.querySelectorAll('[data-info-tab]');
+    var panels = group.querySelectorAll('[data-info-panel]');
+    function selectInfoTab(index) {
+      tabs.forEach(function (tab, tabIndex) {
+        var active = tabIndex === index;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      panels.forEach(function (panel, panelIndex) { panel.hidden = panelIndex !== index; });
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { selectInfoTab(index); });
+      tab.addEventListener('keydown', function (event) {
+        var next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectInfoTab(next);
+        tabs[next].focus();
+      });
+    });
+  });
+
   // ---------- About tabs ----------
   var aboutTabs = document.querySelectorAll('[data-about-tab]');
   var aboutPanels = document.querySelectorAll('[data-about-panel]');
