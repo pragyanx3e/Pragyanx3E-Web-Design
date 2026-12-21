@@ -177,7 +177,20 @@ $px_guides = array(
 if (!isset($px_guides[$px_guide_slug])) return;
 $px_guide = $px_guides[$px_guide_slug];
 $px_guide_prefix = 'px-guide-' . $px_guide_slug;
+$px_encouragement = array(
+    'home' => 'Learn with purpose. Grow with confidence.',
+    'about' => 'Curiosity starts the journey. Consistency keeps it moving.',
+    'explore' => 'Every question is a step forward. Keep exploring.',
+    'evolve' => 'Progress grows with every focused practice session.',
+    'excel' => 'Build something small. Learn something useful. Move forward.',
+    'ai-lab' => 'Stay curious. Think critically. Make the learning your own.',
+    'resources' => 'Turn one useful resource into one clear next step.',
+    'forms' => 'Your next chapter starts with a conversation.',
+    'blog' => 'A fresh idea can change the way you learn.',
+    'contact' => 'Bring your questions. Let’s find your next step.',
+);
 ?>
+<p class="page-encouragement"><span aria-hidden="true">&#10022;</span><?php echo esc_html($px_encouragement[$px_guide_slug]); ?></p>
 <div class="page-desk" data-info-tabs role="region" aria-label="<?php echo esc_attr($px_guide[0]); ?>">
   <div class="page-desk__heading"><span class="page-desk__dot" aria-hidden="true"></span><strong><?php echo esc_html($px_guide[0]); ?></strong></div>
   <div class="page-desk__tabs" role="tablist" aria-label="<?php echo esc_attr($px_guide[0]); ?>">
