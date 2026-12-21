@@ -48,6 +48,7 @@
 
   <!-- ===== TOP NAV ===== -->
   <header class="nav" id="nav">
+    <div class="nav__inner">
     <a href="<?php echo esc_url(home_url('/')); ?>" class="nav__brand">
       <span class="nav__logo nav__logo--brand" aria-hidden="true"><img src="<?php echo esc_url(pragyanx_asset('logo.png')); ?>" alt="" /></span>
       <span class="nav__name">Pragyan<span class="accent-blue">X</span><span class="accent-gold">-3E</span></span>
@@ -59,4 +60,5 @@
       <a href="https://forms.gle/Fjg78p1fHWmMj3BV8" class="nav__demo" target="_blank" rel="noopener noreferrer">Free Demo</a>
     </nav>
     <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </header>

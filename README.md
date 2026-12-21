@@ -32,16 +32,16 @@ V2 is a branch name; it does not automatically change the installed theme versio
 
 ### Visual system
 
-The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): royal blue navigation, a copper-orange sidebar, a deep bronze/gold footer, gently shaded content, compact cards, and heritage-inspired geometric details. Desktop heroes place the original banner in the left half and the complete heading, description, actions, encouraging message, and information tabs in the right half. On smaller screens they stack for readability. Every banner uses the same top alignment and `1983 / 793` frame ratio at a given viewport and sidebar state; text length and tab changes do not move or resize the artwork. The image is contained without cropping.
+The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): royal blue navigation, a blue-to-copper sidebar, a blended blue/copper/gold footer, shaded content, compact cards, and heritage-inspired geometric details. Header content, hero rows, sections, and footer content share a centered layout capped at `1440px`; hero copy is capped at `680px`, with centered headings, descriptions, and actions. Desktop heroes place the original banner in the left half of that content area and the complete text and information tabs in the right half. A contrasting blue-to-warm-gold backdrop frames the artwork and text. On smaller screens they stack for readability. Every banner uses the same top alignment and `1983 / 793` frame ratio at a given viewport and sidebar state; text length and tab changes do not move or resize the artwork. The image is contained without cropping.
 
 | Element | Design and behavior |
 | --- | --- |
 | Colors | Blue `#0B5FFF`, navy `#05142D`, gold `#D4A017`, orange `#FF7A00` |
 | Fonts | Sora headings, Inter body text, Rajdhani buttons; loaded from Google Fonts |
-| Layout | Fluid content width, compact spacing, fixed blue navigation, copper-orange desktop icon sidebar |
+| Layout | Centered content capped at 1440px, compact spacing, fixed blue navigation, blended blue/copper icon sidebar |
 | Navigation | Sidebar above `920px`; a complete menu drawer below `1400px` prevents crowded top links |
 | Inner-page hero | Half-width desktop banner alongside breadcrumb, kicker, heading, optional description |
-| Footer | Bronze/gold shaded surface with contact channels, social links, QR image, demo booking |
+| Footer | Blended blue/copper/gold surface with centered contact channels, social links, QR image, demo booking |
 | Floating actions | Demo link and button-driven PragyanX Assistant |
 | Interactions | Reveal animations, hero particles, optional counters, tab panels, soft click sounds |
 | Accessibility features | Focus outlines, navigation labels, expanded/selected states, reduced-motion handling |
