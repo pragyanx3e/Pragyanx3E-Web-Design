@@ -32,16 +32,16 @@ V2 is a branch name; it does not automatically change the installed theme versio
 
 ### Visual system
 
-The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): navy backgrounds, blue accents, orange/gold calls to action, light content surfaces, rounded cards, gradients, and responsive grids. The banner fills the available hero width on every page at its original aspect ratio, without cropping the artwork.
+The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): white and pale blue surfaces, navy text, blue accents, orange/gold calls to action, compact cards, subtle gradients, and responsive grids. Desktop heroes place the original banner in the left half and the complete heading, description, and actions in the right half. On smaller screens they stack for readability. The artwork retains its original aspect ratio without cropping.
 
 | Element | Design and behavior |
 | --- | --- |
 | Colors | Blue `#0B5FFF`, navy `#05142D`, gold `#D4A017`, orange `#FF7A00` |
 | Fonts | Sora headings, Inter body text, Rajdhani buttons; loaded from Google Fonts |
-| Layout | `1180px` content-width token, fixed top navigation, desktop icon sidebar |
+| Layout | Fluid content width, compact spacing, fixed light navigation, desktop icon sidebar |
 | Navigation | Sidebar above `920px`; a complete menu drawer below `1400px` prevents crowded top links |
-| Inner-page hero | Shared banner, breadcrumb, kicker, heading, optional description |
-| Footer | Contact channels, social links, QR image, demo booking |
+| Inner-page hero | Half-width desktop banner alongside breadcrumb, kicker, heading, optional description |
+| Footer | Compact light surface with contact channels, social links, QR image, demo booking |
 | Floating actions | Demo link and button-driven PragyanX Assistant |
 | Interactions | Reveal animations, hero particles, optional counters, tab panels, soft click sounds |
 | Accessibility features | Focus outlines, navigation labels, expanded/selected states, reduced-motion handling |

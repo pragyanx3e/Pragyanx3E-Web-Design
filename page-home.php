@@ -10,12 +10,14 @@ $A = get_template_directory_uri() . '/assets';
   <div class="hero__particles" id="particles"></div>
   <div class="hero__content">
     <div class="hero-banner"><img src="<?php echo esc_url($A.'/banner_blend.png'); ?>" alt="PragyanX-3E" /></div>
+    <div class="hero-copy">
     <h1 class="hero__title">Explore. <span class="accent-blue">Evolve.</span> <span class="accent-gold">Excel.</span></h1>
     <p class="hero__tagline">Knowledge Engineered. <span class="accent-gold">Success Delivered.</span></p>
     <p class="hero__sub">Purpose-built learning for school, college, careers, and AI readiness.</p>
     <div class="hero__actions">
       <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="btn btn--primary">Join Free Demo</a>
       <a href="#programs" class="btn btn--ghost">Explore Programs</a>
+    </div>
     </div>
   </div>
   <div class="hero__scroll"><span></span></div>
