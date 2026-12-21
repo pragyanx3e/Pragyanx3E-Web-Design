@@ -38,7 +38,7 @@
     </button>
     <nav class="sidenav__list" id="sidenavList">
       <?php foreach ($px_nav as $n): $active = ($n[0] === $px_slug) ? ' active' : ''; ?>
-        <a class="sidenav__item<?php echo $active; ?>" href="<?php echo esc_url($n[3]); ?>" title="<?php echo esc_attr($n[1]); ?>">
+        <a class="sidenav__item<?php echo $active; ?>" href="<?php echo esc_url($n[3]); ?>" title="<?php echo esc_attr($n[1]); ?>" aria-label="<?php echo esc_attr($n[1]); ?>"<?php if ($active) echo ' aria-current="page"'; ?>>
           <span class="ic"><?php echo $n[2]; ?></span><span class="lbl"><?php echo esc_html($n[1]); ?></span>
         </a>
       <?php endforeach; ?>
@@ -54,7 +54,7 @@
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Main menu">
       <?php foreach ($px_nav as $n): $active = ($n[0] === $px_slug) ? ' class="active"' : ''; ?>
-        <a href="<?php echo esc_url($n[3]); ?>"<?php echo $active; ?>><span class="nav__ic" aria-hidden="true"><?php echo $n[2]; ?></span><?php echo esc_html($n[1]); ?></a>
+        <a href="<?php echo esc_url($n[3]); ?>"<?php echo $active; ?><?php if ($active) echo ' aria-current="page"'; ?>><span class="nav__ic" aria-hidden="true"><?php echo $n[2]; ?></span><?php echo esc_html($n[1]); ?></a>
       <?php endforeach; ?>
       <a href="https://forms.gle/Fjg78p1fHWmMj3BV8" class="nav__demo" target="_blank" rel="noopener noreferrer">Free Demo</a>
     </nav>

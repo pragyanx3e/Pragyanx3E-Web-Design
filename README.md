@@ -32,14 +32,14 @@ V2 is a branch name; it does not automatically change the installed theme versio
 
 ### Visual system
 
-The shared design lives in [theme.css](theme.css): navy backgrounds, blue accents, orange/gold calls to action, light content surfaces, rounded cards, gradients, and responsive grids.
+The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): navy backgrounds, blue accents, orange/gold calls to action, light content surfaces, rounded cards, gradients, and responsive grids. The banner fills the available hero width on every page at its original aspect ratio, without cropping the artwork.
 
 | Element | Design and behavior |
 | --- | --- |
 | Colors | Blue `#0B5FFF`, navy `#05142D`, gold `#D4A017`, orange `#FF7A00` |
 | Fonts | Sora headings, Inter body text, Rajdhani buttons; loaded from Google Fonts |
 | Layout | `1180px` content-width token, fixed top navigation, desktop icon sidebar |
-| Mobile | Toggle navigation; desktop/mobile rules change around `920px`, with narrower grid adjustments |
+| Navigation | Sidebar above `920px`; a complete menu drawer below `1400px` prevents crowded top links |
 | Inner-page hero | Shared banner, breadcrumb, kicker, heading, optional description |
 | Footer | Contact channels, social links, QR image, demo booking |
 | Floating actions | Demo link and button-driven PragyanX Assistant |
@@ -85,7 +85,7 @@ flowchart TD
     Browser --> External[Forms, Drive, Maps, contact and social destinations]
 ```
 
-WordPress provides routing, authentication, administration, content storage, and mail facilities. The theme requires a PHP-capable WordPress host with its database configured; a static file host alone cannot execute it. `functions.php` enqueues Google Fonts, then `theme.css`, then `style.css`, and loads `assets/site.js` in the footer. Asset and home URLs are exposed to JavaScript through `PRAGYANX`.
+WordPress provides routing, authentication, administration, content storage, and mail facilities. The theme requires a PHP-capable WordPress host with its database configured; a static file host alone cannot execute it. `functions.php` enqueues Google Fonts, then `theme.css`, `style.css`, and `assets/premium.css`, and loads `assets/site.js` in the footer. The presentation stylesheet and script use their file modification time as the cache version. Asset and home URLs are exposed to JavaScript through `PRAGYANX`.
 
 ### Repository layout
 
@@ -323,7 +323,7 @@ Restoring theme files alone does not restore homepage options, menus, created pa
 | Forms/demo links | `page-forms.php`; matching enquiry/demo links in `header.php`, `footer.php`, `page-contact.php` |
 | Contact/social/map details | `footer.php` and `page-contact.php` |
 | Visible navigation | `$px_nav` in `header.php` |
-| Colors/layout | Variables and component/media-query rules in `theme.css` |
+| Colors/layout | Base styles in `theme.css`; shared banner, navigation, tabs, and spacing refinements in `assets/premium.css` |
 | Logos, banners, icons | `assets/`; preserve filenames or update all references |
 | Assistant replies/interactions | `assets/site.js`; markup in `footer.php` |
 | Theme and asset-cache version | `style.css` header and `PRAGYANX_VER` in `functions.php` |

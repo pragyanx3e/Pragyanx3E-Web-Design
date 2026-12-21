@@ -26,9 +26,10 @@ function wp_head() {
     echo '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">';
     echo '<link rel="stylesheet" href="/theme.css?v=24">';
     echo '<link rel="stylesheet" href="/style.css?v=24">';
+    echo '<link rel="stylesheet" href="/assets/premium.css?v=' . filemtime($GLOBALS['theme_dir'] . '/assets/premium.css') . '">';
 }
 function wp_footer() {
-    echo '<script src="/assets/site.js?v=24"></' . 'script>';
+    echo '<script src="/assets/site.js?v=' . filemtime($GLOBALS['theme_dir'] . '/assets/site.js') . '"></' . 'script>';
 }
 function wp_body_open() {}
 function body_class($class = '') { echo 'class="' . htmlspecialchars($class, ENT_QUOTES, 'UTF-8') . '"'; }

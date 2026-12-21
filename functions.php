@@ -30,8 +30,10 @@ function pragyanx_assets() {
     wp_enqueue_style('pragyanx-theme', get_template_directory_uri() . '/theme.css', array(), PRAGYANX_VER);
     // style.css (theme header) loaded last
     wp_enqueue_style('pragyanx-style', get_stylesheet_uri(), array('pragyanx-theme'), PRAGYANX_VER);
+    // Shared presentation refinements; file version avoids stale visual previews.
+    wp_enqueue_style('pragyanx-premium', get_template_directory_uri() . '/assets/premium.css', array('pragyanx-style'), (string) filemtime(get_template_directory() . '/assets/premium.css'));
     // JS (navbar, side-nav, animations, counters, blog filter, form)
-    wp_enqueue_script('pragyanx-site', get_template_directory_uri() . '/assets/site.js', array(), PRAGYANX_VER, true);
+    wp_enqueue_script('pragyanx-site', get_template_directory_uri() . '/assets/site.js', array(), (string) filemtime(get_template_directory() . '/assets/site.js'), true);
     // expose asset base + home url to JS
     wp_localize_script('pragyanx-site', 'PRAGYANX', array(
         'assets' => get_template_directory_uri() . '/assets',

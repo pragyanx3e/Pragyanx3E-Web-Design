@@ -64,11 +64,20 @@
   var links = document.getElementById('navLinks');
   if (toggle && links) {
     function setMenu(open) {
+      var wasOpen = links.classList.contains('open');
       links.classList.toggle('open', open);
       toggle.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('menu-open', open);
+      if (open) {
+        var firstLink = links.querySelector('a');
+        if (firstLink) requestAnimationFrame(function () {
+          if (links.classList.contains('open')) firstLink.focus();
+        });
+      } else if (wasOpen && links.contains(document.activeElement)) {
+        toggle.focus();
+      }
     }
     toggle.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
     links.querySelectorAll('a').forEach(function (a) {
@@ -76,10 +85,33 @@
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') setMenu(false);
+      if (event.key !== 'Tab' || !links.classList.contains('open')) return;
+      var menuLinks = links.querySelectorAll('a');
+      var firstLink = menuLinks[0];
+      var lastLink = menuLinks[menuLinks.length - 1];
+      if (event.shiftKey && document.activeElement === firstLink) {
+        event.preventDefault();
+        toggle.focus();
+      } else if (!event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        if (firstLink) firstLink.focus();
+      } else if (event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        if (lastLink) lastLink.focus();
+      } else if (!event.shiftKey && document.activeElement === lastLink) {
+        event.preventDefault();
+        toggle.focus();
+      }
     });
     document.addEventListener('click', function (event) {
       if (links.classList.contains('open') && !links.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
     });
+    if (window.matchMedia) {
+      var drawerViewport = window.matchMedia('(max-width: 1399px)');
+      function syncMenuViewport(event) { if (!event.matches) setMenu(false); }
+      if (drawerViewport.addEventListener) drawerViewport.addEventListener('change', syncMenuViewport);
+      else if (drawerViewport.addListener) drawerViewport.addListener(syncMenuViewport);
+    }
   }
 
   // ---------- Soft UI click sound ----------
@@ -205,12 +237,25 @@
           var active = item === tab;
           item.classList.toggle('active', active);
           item.setAttribute('aria-selected', active ? 'true' : 'false');
+          item.setAttribute('tabindex', active ? '0' : '-1');
         });
         formPanels.forEach(function (panel) {
           var active = panel.getAttribute('data-form-panel') === selected;
           panel.classList.toggle('active', active);
           panel.hidden = !active;
         });
+      });
+      tab.setAttribute('tabindex', tab.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+      tab.addEventListener('keydown', function (event) {
+        var index = Array.prototype.indexOf.call(formTabs, tab);
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') index = (index + 1) % formTabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') index = (index + formTabs.length - 1) % formTabs.length;
+        else if (event.key === 'Home') index = 0;
+        else if (event.key === 'End') index = formTabs.length - 1;
+        else return;
+        event.preventDefault();
+        formTabs[index].click();
+        formTabs[index].focus();
       });
     });
   }
