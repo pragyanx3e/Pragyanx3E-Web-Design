@@ -10,10 +10,6 @@
           <span class="footer__icon footer__icon--orange"><img src="<?php echo esc_url(pragyanx_asset('phone.png')); ?>" alt="" /></span>
           <span>+91 98459 74310</span>
         </a>
-        <a class="footer__row" href="https://pragyanx3e.com" target="_blank" rel="noopener">
-          <span class="footer__icon footer__icon--blue"><img src="<?php echo esc_url(pragyanx_asset('web.png')); ?>" alt="" /></span>
-          <span>www.pragyanx3e.com</span>
-        </a>
         <a class="footer__row" href="mailto:contactus@pragyanx3e.com">
           <span class="footer__icon footer__icon--orange"><img src="<?php echo esc_url(pragyanx_asset('mail.png')); ?>" alt="" /></span>
           <span>contactus@pragyanx3e.com</span>
@@ -35,6 +31,10 @@
         <a class="footer__social-row" href="https://www.youtube.com/@pragyanx3e" target="_blank" rel="noopener">
           <img src="<?php echo esc_url(pragyanx_asset('yt.png')); ?>" alt="" /><span>YouTube</span><i></i><strong>@pragyanx3e</strong>
         </a>
+      </section>
+
+      <section class="footer__panel footer__connect" aria-labelledby="footerConnectTitle">
+        <h2 class="footer__title" id="footerConnectTitle">Stay Connected</h2>
         <a class="footer__social-row" href="https://www.linkedin.com/company/pragyanx-3e/" target="_blank" rel="noopener">
           <span class="footer__social-icon footer__social-icon--linkedin">in</span><span>LinkedIn</span><i></i><strong>PragyanX-3E</strong>
         </a>
@@ -46,16 +46,25 @@
         </a>
       </section>
 
-      <section class="footer__panel footer__qr" aria-labelledby="footerQrTitle">
+      <section class="footer__panel footer__qr" aria-labelledby="footerVisitTitle">
+        <h2 class="footer__title" id="footerVisitTitle">Visit &amp; Demo</h2>
+        <a class="footer__row" href="https://pragyanx3e.com" target="_blank" rel="noopener">
+          <span class="footer__icon footer__icon--blue"><img src="<?php echo esc_url(pragyanx_asset('web.png')); ?>" alt="" /></span>
+          <span>www.pragyanx3e.com</span>
+        </a>
+        <div class="footer__qr-media">
         <div class="footer__qr-frame">
           <img src="<?php echo esc_url(pragyanx_asset('qr.png')); ?>" alt="QR code to connect with PragyanX-3E" />
         </div>
+        <div class="footer__qr-copy">
         <h2 id="footerQrTitle">
           <span>Your Journey,</span>
           <strong>Our Engineering,</strong>
           <b>Your Success.</b>
         </h2>
         <a class="footer__demo" href="https://forms.gle/Fjg78p1fHWmMj3BV8" target="_blank" rel="noopener noreferrer">Book a Free Demo</a>
+        </div>
+        </div>
       </section>
     </div>
 

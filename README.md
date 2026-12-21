@@ -39,14 +39,16 @@ The base design lives in [theme.css](theme.css), with the shared presentation re
 | Colors | Blue `#0B5FFF`, navy `#05142D`, gold `#D4A017`, orange `#FF7A00` |
 | Fonts | Sora headings, Inter body text, Rajdhani buttons; loaded from Google Fonts |
 | Layout | Centered content capped at 1440px, compact spacing, fixed blue navigation, blended blue/copper icon sidebar |
-| Navigation | Sidebar above `920px`; a complete menu drawer below `1400px` prevents crowded top links |
+| Navigation | Compact 44px sidebar above `920px` (160px expanded, left-aligned labels); right-aligned desktop links and a complete menu drawer below `1400px` |
 | Inner-page hero | Half-width desktop banner alongside breadcrumb, kicker, heading, optional description |
-| Footer | Blended blue/copper/gold surface with centered contact channels, social links, QR image, demo booking |
+| Footer | Reversed gold/copper/blue shading with four compact groups: Contact Us, Follow Us, Stay Connected, Visit & Demo; columns reflow on smaller screens |
 | Floating actions | Demo link and button-driven PragyanX Assistant |
 | Interactions | Reveal animations, hero particles, optional counters, tab panels, soft click sounds |
 | Accessibility features | Focus outlines, navigation labels, expanded/selected states, reduced-motion handling |
 
 Sidebar expansion is stored in browser local storage under `pxSidenavExpanded`. The assistant displays predefined replies from JavaScript; it has no model API, free-text conversation service, or server-side chat history. Accessibility and visual behavior require browser checks in addition to the build.
+
+Page sections have explicit grey separators. Footer groups use grey dividers, distribute the existing links into shorter columns, and preserve every contact/social destination, the website link, QR image, and demo action. The header is 56px high on desktop and 58px on smaller screens.
 
 Motion includes a slow decorative light drift, a rotating geometric seal in the hero, subtle card hover elevation, a button highlight on hover/focus, and a brief information-panel entrance. The reduced-motion preference disables the added ambient, seal, and panel animations and hover movement. The original line-art ornament is [assets/heritage-seal.svg](assets/heritage-seal.svg), reused on navigation, footer, and section surfaces. Encouraging messages are static, page-specific text in `inc-page-guide.php`.
 
