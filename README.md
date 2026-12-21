@@ -32,23 +32,23 @@ V2 is a branch name; it does not automatically change the installed theme versio
 
 ### Visual system
 
-The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): deeper navy framing for navigation and footer, gently shaded blue and warm neutral sections, restrained orange/gold highlights, compact cards, and responsive grids. Desktop heroes place the original banner in the left half and the complete heading, description, actions, encouraging message, and information tabs in the right half. On smaller screens they stack for readability. The artwork retains its original aspect ratio without cropping.
+The base design lives in [theme.css](theme.css), with the shared presentation refinements in [assets/premium.css](assets/premium.css): royal blue navigation, a copper-orange sidebar, a deep bronze/gold footer, gently shaded content, compact cards, and heritage-inspired geometric details. Desktop heroes place the original banner in the left half and the complete heading, description, actions, encouraging message, and information tabs in the right half. On smaller screens they stack for readability. Every banner uses the same top alignment and `1983 / 793` frame ratio at a given viewport and sidebar state; text length and tab changes do not move or resize the artwork. The image is contained without cropping.
 
 | Element | Design and behavior |
 | --- | --- |
 | Colors | Blue `#0B5FFF`, navy `#05142D`, gold `#D4A017`, orange `#FF7A00` |
 | Fonts | Sora headings, Inter body text, Rajdhani buttons; loaded from Google Fonts |
-| Layout | Fluid content width, compact spacing, fixed navy navigation, matching desktop icon sidebar |
+| Layout | Fluid content width, compact spacing, fixed blue navigation, copper-orange desktop icon sidebar |
 | Navigation | Sidebar above `920px`; a complete menu drawer below `1400px` prevents crowded top links |
 | Inner-page hero | Half-width desktop banner alongside breadcrumb, kicker, heading, optional description |
-| Footer | Shaded navy surface with contact channels, social links, QR image, demo booking |
+| Footer | Bronze/gold shaded surface with contact channels, social links, QR image, demo booking |
 | Floating actions | Demo link and button-driven PragyanX Assistant |
 | Interactions | Reveal animations, hero particles, optional counters, tab panels, soft click sounds |
 | Accessibility features | Focus outlines, navigation labels, expanded/selected states, reduced-motion handling |
 
 Sidebar expansion is stored in browser local storage under `pxSidenavExpanded`. The assistant displays predefined replies from JavaScript; it has no model API, free-text conversation service, or server-side chat history. Accessibility and visual behavior require browser checks in addition to the build.
 
-Motion includes a slow decorative light drift in the hero, subtle card hover elevation, a button highlight on hover/focus, and a brief information-panel entrance. The reduced-motion preference disables the added ambient/panel animations and hover movement. Encouraging messages are static, page-specific text in `inc-page-guide.php`.
+Motion includes a slow decorative light drift, a rotating geometric seal in the hero, subtle card hover elevation, a button highlight on hover/focus, and a brief information-panel entrance. The reduced-motion preference disables the added ambient, seal, and panel animations and hover movement. The original line-art ornament is [assets/heritage-seal.svg](assets/heritage-seal.svg), reused on navigation, footer, and section surfaces. Encouraging messages are static, page-specific text in `inc-page-guide.php`.
 
 Each of the ten pages includes three compact information tabs from [inc-page-guide.php](inc-page-guide.php). Each tab contains three short guidance items relevant to that page. Tabs support mouse/touch selection, Left/Right arrows, Home, and End; only the selected panel is shown. This guidance supplements the original page content without replacing it or introducing unconfirmed fees, dates, or service availability.
 
