@@ -1,0 +1,17 @@
+/*
+Theme Name: PragyanX-3E
+Theme URI: https://pragyanx3e.com
+Author: PragyanX-3E
+Author URI: https://pragyanx3e.com
+Description: PragyanX-3E Premium Digital Campus theme — Explore, Evolve, Excel. Multi-page campus with collapsible icon navigation, AI Lab, Student Portal, enquiry and admission forms, Blog and Contact.
+Version: 1.4.1
+Requires at least: 5.8
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: pragyanx-3e
+*/
+
+/* The full design system is loaded from theme.css (enqueued in functions.php).
+   This file only needs the theme header above to be a valid WordPress theme. */

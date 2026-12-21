@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">PragyanX PX mark</title>
+  <desc id="desc">Colorful PX favicon and logo mark for PragyanX-3E.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08162f"/>
+      <stop offset="52%" stop-color="#0b2f74"/>
+      <stop offset="100%" stop-color="#04101f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd15a"/>
+      <stop offset="100%" stop-color="#ff7a00"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#59b6ff"/>
+      <stop offset="100%" stop-color="#0b5fff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#0b5fff" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <rect x="11" y="11" width="106" height="106" rx="25" fill="none" stroke="#ffc84a" stroke-width="3"/>
+  <path d="M24 98V31h29c16 0 26 9 26 22 0 14-11 23-27 23H42v22zM42 61h10c7 0 11-3 11-8 0-6-4-9-11-9H42z" fill="#ffffff" filter="url(#glow)"/>
+  <path d="M45 105l20-27-19-26h18l12 17 12-17h17L85 79l20 26H87L75 88l-13 17z" fill="url(#blue)"/>
+  <path d="M19 100c20-1 34-10 47-25 9-10 16-21 23-38" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="94" cy="34" r="9" fill="#ffd15a"/>
+</svg>
