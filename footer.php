@@ -81,7 +81,7 @@
       <button class="brand-bot__toggle" id="brandBotToggle" type="button" aria-expanded="false" aria-controls="brandBotPanel" aria-label="Open PX Bot" title="PX Bot">
         <span aria-hidden="true">&#128172;</span>
       </button>
-      <div class="brand-bot__panel" id="brandBotPanel" hidden>
+      <div class="brand-bot__panel" id="brandBotPanel" role="region" aria-label="PragyanX Assistant" hidden>
         <div class="brand-bot__head">
           <div class="brand-bot__head-content">
             <strong>PragyanX Assistant</strong>

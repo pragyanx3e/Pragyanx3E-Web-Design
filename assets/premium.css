@@ -837,3 +837,69 @@ html{scrollbar-gutter:stable}
   .footer__social-row strong{grid-column:3}
   .footer__qr-media{grid-template-columns:48px minmax(0,1fr);max-width:260px;margin-inline:auto}
 }
+
+/* Blue-to-copper header shading and explicit black section boundaries. */
+:root{--section-divider:#000}
+.nav,.nav.scrolled{
+  background:radial-gradient(ellipse at 100% 0,rgba(225,152,61,.2),transparent 55%),linear-gradient(270deg,#733f28 0%,#654534 20%,#394957 44%,#1d4c7c 72%,#13365e 100%);
+  border-bottom-color:#000;
+}
+.nav__links{gap:0;justify-content:flex-end}
+.nav__links a:not(.nav__demo){color:#f6f0e5;background:rgba(10,31,52,.22);border-color:rgba(225,190,129,.15);border-radius:7px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.nav__links a:not(.nav__demo):hover{color:#fff;background:linear-gradient(130deg,#376b9a,#234b72);border-color:#a6b7c5}
+.nav__links a.active:not(.nav__demo){color:#35270d;background:linear-gradient(120deg,#efd18b,#dfaa55);border-color:#f2dba4;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 7px rgba(15,23,36,.15)}
+.nav__links a.active::after{background:#69461c}
+.nav__links a:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px}
+.hero,.page-hero,.section,.footer{border-color:#000}
+.section{border-top:1px solid #000;border-bottom:1px solid #000}
+.page-desk,.forms-tree,.form-panel,.stream-card,.notice-board,.ailab{border-color:#000}
+.footer__panel+.footer__panel{border-left-color:#000}
+.footer__panel:nth-child(n+3){border-top-color:#000}
+.footer__bottom{border-top-color:#000}
+.hero-copy,.forms-tree__root{border-color:#000}
+.page-desk__heading{border-bottom-color:#000}
+.page-desk__item{border-color:#000}
+.page-desk__tabs button{border-right-color:#000}
+.footer__row,.footer__social-row{border-bottom-color:#000}
+:is(.program,.home-values article,.about__card,.why-card,.lab-tile,.resource-card,.feature-box,.feature__box,.subject__box,.ai-tool):nth-child(n){border-left-color:#000;border-right-color:#000;border-bottom-color:#000}
+@media(min-width:1400px){
+  .nav__inner .nav__links a:not(.nav__demo){flex-basis:64px;width:64px;padding-inline:3px;font-size:.73rem;text-align:right;justify-content:flex-end}
+}
+@media(max-width:1399px){
+  .nav__links{background:linear-gradient(160deg,#173f67,#34434f 60%,#64412d)}
+  .nav__links a:not(.nav__demo){border-radius:8px}
+  .nav__links a.active::after{background:#69461c}
+}
+
+/* Shared, enlarged banner frames sized from the complete page/tab inventory. */
+:root{--hero-row-height:416px;--mobile-banner-height:clamp(180px,44vw,340px)}
+.hero-banner,.page-hero .hero-banner{
+  aspect-ratio:auto;height:var(--hero-row-height);align-self:start;
+  background:radial-gradient(ellipse at 50% 0,rgba(31,91,151,.38),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(178,123,41,.17),transparent 48%),linear-gradient(180deg,#06152a,#020a16 50%,#07162b);
+}
+.hero-banner::before{content:"";position:absolute;inset:7px;pointer-events:none;background:url('heritage-seal.svg') left top / 100px no-repeat,url('heritage-seal.svg') right bottom / 100px no-repeat;opacity:.18}
+.hero-banner img,.page-hero .hero-banner img{object-fit:contain;object-position:center center}
+@media(min-width:921px){
+  .hero__content,.page-hero__content{min-height:var(--hero-row-height)}
+  .hero-copy{min-height:var(--hero-row-height);justify-content:center}
+}
+@media(min-width:921px) and (max-width:1023px){
+  :root{--hero-row-height:480px}
+}
+@media(min-width:1024px) and (max-width:1199px){
+  :root{--hero-row-height:456px}
+}
+@media(min-width:1200px) and (max-width:1399px){
+  :root{--hero-row-height:416px}
+}
+@media(max-width:920px){
+  .hero,.page-hero{--mobile-art-end:calc(var(--header-height) + 8px + var(--mobile-banner-height))}
+  .hero-banner,.page-hero .hero-banner{height:var(--mobile-banner-height)}
+  .hero-copy{min-height:0}
+}
+.fab-stack{bottom:var(--footer-clearance,16px)}
+.brand-bot__panel{max-height:calc(100dvh - var(--header-height) - 104px)}
+.notice-board__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,calc(100% / 3))),1fr))}
+.notice-board>header{position:relative;justify-content:center;text-align:center}
+.notice-board>header>b{position:absolute;right:12px}
+.contact-compact__actions>a{border-color:#000}
