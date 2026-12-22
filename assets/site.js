@@ -330,6 +330,7 @@
     function closeBot() {
       botToggle.setAttribute('aria-expanded', 'false');
       botPanel.hidden = true;
+      if (botPanel.contains(document.activeElement)) botToggle.focus();
     }
     botToggle.addEventListener('click', function () {
       var expanded = botToggle.getAttribute('aria-expanded') === 'true';
@@ -339,6 +340,12 @@
     if (botClose) {
       botClose.addEventListener('click', closeBot);
     }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !botPanel.hidden) {
+        closeBot();
+        botToggle.focus();
+      }
+    });
     bot.querySelectorAll('[data-bot-reply]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-bot-reply');
@@ -355,5 +362,40 @@
         botBody.scrollTop = botBody.scrollHeight;
       });
     });
+  }
+  // Lift floating actions clear of the footer while keeping the assistant below the header.
+  var floatingActions = document.querySelector('.fab-stack');
+  var pageFooter = document.querySelector('.footer');
+  if (floatingActions && pageFooter) {
+    var floatingFrame = false;
+    function syncFloatingActions() {
+      floatingFrame = false;
+      var viewportHeight = window.innerHeight;
+      var footerOverlap = Math.max(0, viewportHeight - pageFooter.getBoundingClientRect().top);
+      var requiredHeight = floatingActions.getBoundingClientRect().height;
+      if (botPanel && !botPanel.hidden) requiredHeight = Math.max(requiredHeight, botPanel.getBoundingClientRect().height + 64);
+      var headerHeight = nav ? nav.getBoundingClientRect().height : 0;
+      var maxClearance = Math.max(16, viewportHeight - headerHeight - requiredHeight - 12);
+      var clearance = Math.min(maxClearance, footerOverlap > 0 ? footerOverlap + 12 : 16);
+      floatingActions.style.setProperty('--footer-clearance', Math.round(clearance) + 'px');
+    }
+    function queueFloatingActions() {
+      if (floatingFrame) return;
+      floatingFrame = true;
+      requestAnimationFrame(syncFloatingActions);
+    }
+    window.addEventListener('scroll', queueFloatingActions, { passive: true });
+    window.addEventListener('resize', queueFloatingActions);
+    document.addEventListener('click', function (event) {
+      if (bot && bot.contains(event.target)) queueFloatingActions();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') queueFloatingActions();
+    });
+    if ('ResizeObserver' in window) {
+      var footerResize = new ResizeObserver(queueFloatingActions);
+      footerResize.observe(pageFooter);
+    }
+    queueFloatingActions();
   }
 })();

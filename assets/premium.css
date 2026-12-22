@@ -616,7 +616,7 @@ html{scrollbar-gutter:stable}
   border-bottom:1px solid #d2ad66;box-shadow:0 4px 15px rgba(12,38,71,.22);
 }
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('heritage-seal.svg') right 12px center / 120px no-repeat;opacity:.12}
-.nav::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;pointer-events:none;background:repeating-linear-gradient(135deg,#e1bb70 0 5px,#bb8840 5px 7px,transparent 7px 12px);opacity:.6}
+.nav::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(90deg,#477fb4,#d6ad60 62%,#efbc76);opacity:.9}
 .nav__links a{color:#edf3fd}
 .nav__links a.active{background:linear-gradient(125deg,#2c6297,#204b77);border-color:#95a6ac;box-shadow:inset 0 1px 0 rgba(255,230,170,.15)}
 .nav__links a.active::after{background:#f0c56c}
@@ -756,7 +756,7 @@ html{scrollbar-gutter:stable}
 }
 
 /* Compact navigation and balanced footer columns, with clear grey dividers. */
-:root{--header-height:56px;--rail-width:44px;--rail-expanded:160px;--section-divider:#a7afb9}
+:root{--header-height:56px;--rail-width:44px;--rail-expanded:160px;--section-divider:#737f8e}
 .nav{min-height:var(--header-height);padding-block:4px;border-bottom-color:#a0a6ad}
 .nav__inner{min-height:calc(var(--header-height) - 8px);justify-content:flex-start;gap:6px}
 .nav__brand{gap:8px}
@@ -772,9 +772,10 @@ html{scrollbar-gutter:stable}
 .sidenav__item .lbl{font-size:.8rem}
 .sidenav.expanded .sidenav__item .lbl{flex:1;text-align:left}
 .sidenav__pin{min-height:32px;padding:3px;justify-content:flex-start}
-.hero,.page-hero{border-bottom:1px solid var(--section-divider)}
-.section{border-top:1px solid var(--section-divider);border-bottom:1px solid var(--section-divider)}
-.page-desk,.forms-tree,.form-panel,.stream-card,.notice-board,.ailab{border-color:#adb6c2}
+.hero,.page-hero{border-bottom:2px solid var(--section-divider)}
+.section{border-top:2px solid var(--section-divider);border-bottom:2px solid var(--section-divider)}
+.section+.section{border-top:0}
+.page-desk,.forms-tree,.form-panel,.stream-card,.notice-board,.ailab{border:2px solid var(--section-divider)}
 .footer{
   padding:8px var(--page-gutter) 5px;border-top:1px solid #a6adb5;
   background:radial-gradient(ellipse at 85% 0,rgba(62,130,199,.22),transparent 55%),radial-gradient(ellipse at 5% 85%,rgba(198,151,66,.2),transparent 50%),linear-gradient(248deg,#173b5e 0%,#34414b 32%,#61452f 65%,#51452b 100%);
@@ -836,4 +837,49 @@ html{scrollbar-gutter:stable}
   .footer__social-row{grid-template-columns:20px minmax(0,1fr) minmax(0,1.1fr)}
   .footer__social-row strong{grid-column:3}
   .footer__qr-media{grid-template-columns:48px minmax(0,1fr);max-width:260px;margin-inline:auto}
+}
+
+/* A continuous blue-to-copper header, with compact right-aligned controls. */
+.nav,.nav.scrolled{
+  background:radial-gradient(ellipse at 100% 0,rgba(238,159,70,.18),transparent 60%),linear-gradient(270deg,#733f28 0%,#624638 24%,#344b60 48%,#1e5185 75%,#11345c 100%);
+  box-shadow:0 3px 12px rgba(12,38,71,.2);
+}
+.nav__links a:not(.nav__demo){color:#f8f2e8;border-radius:6px}
+.nav__links a:not(.nav__demo):hover{background:rgba(245,210,153,.14);border-color:#bea77d;color:#fff}
+.nav__links a.active:not(.nav__demo){background:linear-gradient(125deg,#295d8b,#274663);border-color:#d3af71;box-shadow:inset 0 1px 0 rgba(255,236,197,.18)}
+.nav__links a:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px}
+.nav__links .nav__demo{background:linear-gradient(120deg,#e59839,#efd08a);color:#172d46;border-color:#f1ce88;box-shadow:0 2px 7px rgba(15,28,44,.2)}
+.nav__links .nav__demo:hover{background:linear-gradient(120deg,#f0af55,#f7d99d);color:#10273f}
+.footer{border-top:2px solid var(--section-divider)}
+.page-desk__heading{border-bottom:2px solid #9a917e}
+.page-desk__item{border-color:#a0a9b4}
+.contact-compact__actions>a{border:2px solid #8d9daf}
+.notice-board__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,calc(100% / 3))),1fr))}
+.notice-board>header{position:relative;justify-content:center;text-align:center}
+.notice-board>header>b{position:absolute;right:12px}
+.fab-stack{bottom:var(--footer-clearance,16px)}
+.brand-bot__panel{max-height:calc(100dvh - var(--header-height) - 104px)}
+@media(min-width:1400px){
+  .nav__inner .nav__links a:not(.nav__demo){flex:0 0 auto;width:auto;min-width:56px;padding-inline:8px;text-align:right;justify-content:flex-end}
+}
+@media(max-width:1399px){
+  .nav__links{background:linear-gradient(155deg,#194674,#344b60 56%,#733f28)}
+  .nav__links a.active::after{width:18px;height:2px;border-radius:0;bottom:9px}
+}
+
+/* Shared taller banner frames; the complete original artwork stays centered. */
+:root{--banner-height:420px;--mobile-banner-height:clamp(160px,48vw,340px)}
+.hero-banner,.page-hero .hero-banner{
+  aspect-ratio:auto;height:var(--banner-height);border-width:2px;
+  background:radial-gradient(ellipse at 50% 0,rgba(48,102,160,.24),transparent 70%),linear-gradient(145deg,#122d49,#061222 50%,#283d50);
+}
+.hero-banner img,.page-hero .hero-banner img{object-fit:contain;object-position:center}
+@media(min-width:921px){
+  .hero-copy{min-height:var(--banner-height);justify-content:center}
+}
+@media(min-width:921px) and (max-width:1023px){:root{--banner-height:488px}}
+@media(min-width:1024px) and (max-width:1199px){:root{--banner-height:464px}}
+@media(max-width:920px){
+  .hero,.page-hero{--mobile-art-end:calc(var(--header-height) + 8px + var(--mobile-banner-height))}
+  .hero-banner,.page-hero .hero-banner{height:var(--mobile-banner-height)}
 }
