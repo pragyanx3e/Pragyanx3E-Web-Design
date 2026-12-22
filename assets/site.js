@@ -141,6 +141,28 @@
     }
   }
 
+  // Decorative brand-color dots stay at the banner edges, clear of the artwork text.
+  document.querySelectorAll('.hero-banner').forEach(function (banner) {
+    var orbits = document.createElement('div');
+    orbits.className = 'banner-orbits';
+    orbits.setAttribute('aria-hidden', 'true');
+    var dots = [
+      ['8%', '12%', '#65baff'], ['48%', '8%', '#ffc955'], ['88%', '15%', '#ff943b'],
+      ['12%', '84%', '#ff943b'], ['56%', '91%', '#65baff'], ['90%', '85%', '#ffc955']
+    ];
+    dots.forEach(function (settings, index) {
+      var dot = document.createElement('span');
+      dot.style.setProperty('--dot-x', settings[0]);
+      dot.style.setProperty('--dot-y', settings[1]);
+      dot.style.setProperty('--dot-color', settings[2]);
+      dot.style.setProperty('--dot-size', (index % 2 ? 3 : 4) + 'px');
+      dot.style.setProperty('--dot-speed', (8 + index) + 's');
+      dot.style.setProperty('--dot-delay', (-index * 1.7) + 's');
+      orbits.appendChild(dot);
+    });
+    banner.appendChild(orbits);
+  });
+
   // ---------- Reveal on scroll ----------
   var revealEls = [];
   document.querySelectorAll('.section__head, .about__card, .program, .ailab, .portal__card, .story, .contact__info, .contact__form, .why-card, .lab-tile, .feature-box, .ai-tool, .post, .dash-card, .counters, .cta-strip, .forms-tree')
