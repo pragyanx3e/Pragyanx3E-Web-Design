@@ -60,6 +60,8 @@ Motion includes a slow decorative light drift, a rotating geometric seal in the 
 
 Each of the ten pages includes three compact information tabs from [inc-page-guide.php](inc-page-guide.php). Each tab contains three short guidance items relevant to that page. Tabs support mouse/touch selection, Left/Right arrows, Home, and End; only the selected panel is shown. This guidance supplements the original page content without replacing it or introducing unconfirmed fees, dates, or service availability.
 
+Information-panel headings and tab labels use uppercase Sora typography. The three tabs consistently use blue, gold and orange finishes, with a stronger selected fill, underline, bold label and inset keyboard-focus outline. Warm tabs retain dark text for readability; the selected blue tab uses white text.
+
 ### Pages and routes
 
 The theme creates ten pages. Home is assigned as the static front page at `/`. Routes below assume pretty permalinks are enabled.
