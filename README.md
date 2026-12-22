@@ -62,6 +62,8 @@ Each of the ten pages includes three compact information tabs from [inc-page-gui
 
 Information-panel headings and tab labels use uppercase Sora typography. The three tabs consistently use blue, gold and orange finishes, with a stronger selected fill, underline, bold label and inset keyboard-focus outline. Warm tabs retain dark text for readability; the selected blue tab uses white text.
 
+Content-card labels and headings use the same blue/gold/orange sequence: Mission/Vision/Promise, subject cards, benefits, AI tools and other shared card groups. Compact tinted badges have matching borders, dark readable text and uppercase Sora lettering. Section kickers cycle through the palette; program hero kickers and skill chips retain their existing stage colors.
+
 ### Pages and routes
 
 The theme creates ten pages. Home is assigned as the static front page at `/`. Routes below assume pretty permalinks are enabled.
