@@ -983,4 +983,5 @@ html{scrollbar-gutter:stable}
   opacity:.7;animation:banner-dot-drift var(--dot-speed,9s) ease-in-out var(--dot-delay,0s) infinite alternate;
 }
 @keyframes banner-dot-drift{from{transform:translate3d(-9px,-5px,0);opacity:.35}50%{opacity:.85}to{transform:translate3d(15px,9px,0);opacity:.55}}
+@media(max-width:620px){.banner-orbits span:nth-child(n+15){display:none}}
 @media(prefers-reduced-motion:reduce){.banner-orbits span{animation:none;opacity:.45}}

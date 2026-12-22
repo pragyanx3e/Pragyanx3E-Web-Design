@@ -147,16 +147,21 @@
     orbits.className = 'banner-orbits';
     orbits.setAttribute('aria-hidden', 'true');
     var dots = [
-      ['8%', '12%', '#65baff'], ['48%', '8%', '#ffc955'], ['88%', '15%', '#ff943b'],
-      ['12%', '84%', '#ff943b'], ['56%', '91%', '#65baff'], ['90%', '85%', '#ffc955']
+      ['6%', '9%', '#65baff'], ['24%', '17%', '#ffc955'], ['42%', '6%', '#ff943b'],
+      ['62%', '14%', '#65baff'], ['81%', '7%', '#ffc955'], ['94%', '18%', '#ff943b'],
+      ['3%', '37%', '#ffc955'], ['97%', '49%', '#65baff'], ['3%', '68%', '#ff943b'],
+      ['97%', '75%', '#ffc955'], ['8%', '88%', '#65baff'], ['23%', '95%', '#ff943b'],
+      ['38%', '86%', '#ffc955'], ['53%', '94%', '#65baff'], ['68%', '87%', '#ff943b'],
+      ['82%', '95%', '#ffc955'], ['94%', '87%', '#65baff'], ['51%', '19%', '#ff943b'],
+      ['17%', '6%', '#ffc955'], ['74%', '19%', '#65baff']
     ];
     dots.forEach(function (settings, index) {
       var dot = document.createElement('span');
       dot.style.setProperty('--dot-x', settings[0]);
       dot.style.setProperty('--dot-y', settings[1]);
       dot.style.setProperty('--dot-color', settings[2]);
-      dot.style.setProperty('--dot-size', (index % 2 ? 3 : 4) + 'px');
-      dot.style.setProperty('--dot-speed', (8 + index) + 's');
+      dot.style.setProperty('--dot-size', (2 + index % 3) + 'px');
+      dot.style.setProperty('--dot-speed', (8 + index % 7 * 1.4) + 's');
       dot.style.setProperty('--dot-delay', (-index * 1.7) + 's');
       orbits.appendChild(dot);
     });
