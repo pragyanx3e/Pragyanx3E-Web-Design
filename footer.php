@@ -75,11 +75,13 @@
 
   <div class="fab-stack">
     <a class="fab-demo" href="https://forms.gle/Fjg78p1fHWmMj3BV8" target="_blank" rel="noopener noreferrer" aria-label="Open Free Demo Form" title="Free Demo">
-      <span aria-hidden="true">&#9733;</span>
+      <img class="floating-action-icon" src="<?php echo esc_url(pragyanx_asset('demo-launch.svg')); ?>" alt="" aria-hidden="true" width="32" height="32" />
+      <span class="floating-glyph" aria-hidden="true">&#9733;</span>
     </a>
     <div class="brand-bot" id="brandBot">
       <button class="brand-bot__toggle" id="brandBotToggle" type="button" aria-expanded="false" aria-controls="brandBotPanel" aria-label="Open PX Bot" title="PX Bot">
-        <span aria-hidden="true">&#128172;</span>
+        <img class="floating-action-icon" src="<?php echo esc_url(pragyanx_asset('px-assistant.svg')); ?>" alt="" aria-hidden="true" width="32" height="32" />
+        <span class="floating-glyph" aria-hidden="true">&#128172;</span>
       </button>
       <div class="brand-bot__panel" id="brandBotPanel" hidden>
         <div class="brand-bot__head">
